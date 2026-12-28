@@ -1,0 +1,19 @@
+[package]
+name = "gamelibx"
+version = "0.1.0"
+edition = "2024"
+default-run = "main"
+
+[dependencies]
+base64 = "0.22.1"
+image = "0.25.8"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[[bin]]
+name = "main"
+path = "src/main.rs"
+
+[[bin]]
+name = "main2"
+path = "src/src2/main2.rs"

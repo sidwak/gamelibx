@@ -1,0 +1,8 @@
+/target
+/covers
+data.json
+data2.json
+*.code-workspace
+main.exe
+main2.exe
+todo.md
