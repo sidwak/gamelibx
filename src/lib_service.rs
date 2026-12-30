@@ -12,6 +12,10 @@ pub fn initialize_library() {
     //println!("library {:#?}", db);
     print_library(&db);
 
+    let stats_data = stats::compute_stats(&db).expect("the stats var should be initialized here");
+
+    stats::print_stats(&stats_data);
+
     /* let dummmy_session = Session {
         game: "120a8501a3".to_string(),
         start: 0.2,

@@ -1,16 +1,22 @@
 use crate::models::{ComputedSessions, UserData};
 use std::collections::HashMap;
 
-fn compute_sessions(all_data: &UserData) {
+pub fn compute_stats(all_data: &UserData) -> Result<HashMap<String, ComputedSessions>, String> {
     let mut precompute_sessions: HashMap<String, ComputedSessions> = HashMap::new();
 
-    let mut game_name_id_map: HashMap<String, String> = HashMap::new();
+    let mut game_id_to_name_map: HashMap<&str, &str> = HashMap::new();
 
-    for n_game in &all_data.games {
+    game_id_to_name_map = all_data
+        .games
+        .iter()
+        .map(|game| (game.id.as_str(), game.name.as_str()))
+        .collect();
+
+    /* for n_game in &all_data.games {
         game_name_id_map
             .entry(n_game.id.clone())
             .or_insert(n_game.name.clone());
-    }
+    } */
 
     for n_session in &all_data.sessions {
         let game_id = &n_session.game;
@@ -21,7 +27,11 @@ fn compute_sessions(all_data: &UserData) {
             precompute_sessions
                 .entry(game_id.clone())
                 .or_insert(ComputedSessions {
-                    game_name: game_name_id_map.get(game_id).unwrap().clone(),
+                    game_name: game_id_to_name_map
+                        .get(game_id.as_str())
+                        .unwrap()
+                        .to_string()
+                        .clone(),
                     total_playtime: 0.0,
                     last_time_played: end_time.clone(),
                     total_sessions: 0,
@@ -30,9 +40,13 @@ fn compute_sessions(all_data: &UserData) {
         n_precomputed_session.total_sessions += 1;
     }
 
+    Ok(precompute_sessions)
+}
+
+pub fn print_stats(precompute_sessions: &HashMap<String, ComputedSessions>) {
     for (key, value) in precompute_sessions {
         let game_id = key;
-        let game_name = value.game_name;
+        let game_name = &value.game_name;
         let total_playtime = value.total_playtime / 60.0 / 60.0;
         let total_sessions = value.total_sessions;
         let last_time_played = value.last_time_played;
