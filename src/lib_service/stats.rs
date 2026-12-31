@@ -4,9 +4,7 @@ use std::collections::HashMap;
 pub fn compute_stats(all_data: &UserData) -> Result<HashMap<String, ComputedSessions>, String> {
     let mut precompute_sessions: HashMap<String, ComputedSessions> = HashMap::new();
 
-    let mut game_id_to_name_map: HashMap<&str, &str> = HashMap::new();
-
-    game_id_to_name_map = all_data
+    let game_id_to_name_map: HashMap<&str, &str> = all_data
         .games
         .iter()
         .map(|game| (game.id.as_str(), game.name.as_str()))
@@ -44,6 +42,7 @@ pub fn compute_stats(all_data: &UserData) -> Result<HashMap<String, ComputedSess
 }
 
 pub fn print_stats(precompute_sessions: &HashMap<String, ComputedSessions>) {
+    println!("\n----------STATISTICS----------:");
     for (key, value) in precompute_sessions {
         let game_id = key;
         let game_name = &value.game_name;

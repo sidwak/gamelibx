@@ -3,7 +3,9 @@ use std::io;
 use crate::lib_service;
 
 pub fn run_app() -> Result<(), String> {
-    lib_service::initialize_library();
+    let mut db = lib_service::initialize_library()?;
+    let stats_db =
+        lib_service::calculate_stats(&db).expect("stats data should be initialized here");
 
     loop {
         print_commands();
@@ -12,11 +14,14 @@ pub fn run_app() -> Result<(), String> {
         println!("\nYour input: {userin}");
 
         match userin.as_str() {
-            //USERIN_GAMES => print_library(&all_data),
-            "add" => println!("\nAdd a new game"),
+            "games" => lib_service::print_library(&db),
+            "add" => lib_service::add_game(&mut db)?,
+            "remove" => lib_service::remove_game(),
+            "launch" => lib_service::launch_game(),
+            "stats" => lib_service::print_statistics(&stats_db),
+            "quit" => break,
             _ => {
-                println!("\nInvalid input, exiting...");
-                break;
+                println!("\nInvalid input, try again...");
             }
         }
     }
